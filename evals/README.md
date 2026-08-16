@@ -32,7 +32,7 @@ Both answer generation and grading need model credentials (`GEMINI_API_KEY` or
 Vertex AI configured in `.env`). The judge defaults to `gemini-3.6-flash` — a
 stronger model than the agent (`gemini-3.5-flash`) so it doesn't share the agent's
 blind spots; override with `EVAL_JUDGE_MODEL`. RAG mode additionally needs a
-provisioned Vertex data store (see `rag/README.md`).
+provisioned Agent Search data store (see `rag/README.md`).
 
 `--target solution` grades the reference agent (available to instructors on the
 `instructor` branch). Per-run state (`last_run.json`, `history.jsonl`) is git-ignored.

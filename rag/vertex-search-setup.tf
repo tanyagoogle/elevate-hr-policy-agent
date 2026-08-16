@@ -1,7 +1,7 @@
 # =====================================================================
 # HR Policy Agent Lab — Track A (RAG) infrastructure
 #
-# Provisions the Cloud Storage bucket + Vertex AI Search (Discovery Engine)
+# Provisions the Cloud Storage bucket + Agent Search (Discovery Engine)
 # data store and search engine used as the RAG corpus for the HR Policy Agent.
 #
 # Usage:
@@ -46,19 +46,19 @@ variable "region" {
 variable "location" {
   type        = string
   default     = "global"
-  description = "Vertex AI Search data store location (global, us, or eu)."
+  description = "Agent Search data store location (global, us, or eu)."
 }
 
 variable "data_store_id" {
   type        = string
   default     = "hr-policies-lab-store"
-  description = "Discovery Engine data store id (match VERTEX_AI_DATA_STORE_ID in .env)."
+  description = "Discovery Engine data store id (match AGENT_SEARCH_DATA_STORE_ID / VERTEX_AI_DATA_STORE_ID in .env)."
 }
 
 variable "engine_id" {
   type        = string
   default     = "hr-policies-lab-engine"
-  description = "Discovery Engine search engine id (match VERTEX_AI_SEARCH_ENGINE_ID in .env)."
+  description = "Discovery Engine search engine id (match AGENT_SEARCH_ENGINE_ID / VERTEX_AI_SEARCH_ENGINE_ID in .env)."
 }
 
 # =====================================================================
@@ -82,7 +82,7 @@ resource "google_storage_bucket_object" "policy_document" {
 }
 
 # =====================================================================
-# VERTEX AI SEARCH (Discovery Engine)
+# AGENT SEARCH (Discovery Engine)
 # =====================================================================
 
 resource "google_discovery_engine_data_store" "hr_policies_store" {
@@ -132,5 +132,5 @@ output "data_store_id" {
 
 output "engine_id" {
   value       = google_discovery_engine_search_engine.hr_policies_search_engine.engine_id
-  description = "Set this as VERTEX_AI_SEARCH_ENGINE_ID in your .env."
+  description = "Set this as AGENT_SEARCH_ENGINE_ID / VERTEX_AI_SEARCH_ENGINE_ID in your .env."
 }
