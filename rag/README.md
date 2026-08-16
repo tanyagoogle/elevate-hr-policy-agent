@@ -1,9 +1,9 @@
-# Track A — Vertex AI Search (RAG) setup
+# Track A — Agent Search (RAG) setup
 
-This provisions the RAG "brain": a Vertex AI Search data store built from the
-handbook PDF. Your agent's `search_policy_docs` tool queries it.
+This provisions the RAG "brain": an Agent Search (on Gemini Enterprise Agent Platform)
+data store built from the handbook PDF. Your agent's `search_policy_docs` tool queries it.
 
-> 💸 **Cost:** Vertex AI Search is a billable, enterprise-tier service. **Clean up when you finish the lab** (Step 4 below).
+> 💸 **Cost:** Agent Search is a billable, enterprise-tier service. **Clean up when you finish the lab** (Step 4 below).
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ handbook PDF. Your agent's `search_policy_docs` tool queries it.
   gcloud services enable discoveryengine.googleapis.com --project "$GOOGLE_CLOUD_PROJECT"
   gcloud auth application-default login
   ```
-- Set `GOOGLE_CLOUD_PROJECT`, `VERTEX_AI_DATA_STORE_ID`, `VERTEX_AI_SEARCH_ENGINE_ID`
+- Set `GOOGLE_CLOUD_PROJECT`, `AGENT_SEARCH_DATA_STORE_ID`, `AGENT_SEARCH_ENGINE_ID`
   in your `.env` (defaults match the setup defaults).
 
 ---
@@ -72,7 +72,7 @@ You should see titles + citation links. Once this looks right, implement
 
 ## 4. Clean up (do this!)
 
-To delete the Vertex AI Search data store, engine, and GCS bucket:
+To delete the Agent Search data store, engine, and GCS bucket:
 
 - **If you used Python:**
   ```bash

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Vertex AI Search verification client (Track A / RAG).
+"""Agent Search verification client (Track A / RAG).
 
 Sanity-check the RAG data store before wiring it into the agent: confirm semantic
 retrieval quality and that citation links come back.
 
 Live mode:
     uv run python rag/verify-rag-search.py --query "outpatient sick leave"
-    # uses GOOGLE_CLOUD_PROJECT / VERTEX_AI_SEARCH_ENGINE_ID from the environment
+    # uses GOOGLE_CLOUD_PROJECT / AGENT_SEARCH_ENGINE_ID (or VERTEX_AI_SEARCH_ENGINE_ID) from the environment
 
 Offline mock mode (no GCP needed, for local dev of the parser):
     uv run python rag/verify-rag-search.py --mock --query "sick leave"
@@ -53,7 +53,7 @@ MOCK_DATABASE = {
 }
 
 
-def query_vertex_search(project_id, location, engine_id, query_text):
+def query_agent_search(project_id, location, engine_id, query_text):
     if not discoveryengine:
         print("[ERROR] uv sync (installs google-cloud-discoveryengine)")
         sys.exit(1)
@@ -96,6 +96,10 @@ def query_vertex_search(project_id, location, engine_id, query_text):
         print("[INFO] 0 results.")
 
 
+# Backward compatibility alias
+query_vertex_search = query_agent_search
+
+
 def run_mock(query_text):
     print(f"\n--- OFFLINE MOCK MODE ---\nQuery: {query_text!r}\n")
     q = query_text.lower()
@@ -110,10 +114,10 @@ def run_mock(query_text):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Vertex AI Search verification client")
+    parser = argparse.ArgumentParser(description="Agent Search verification client")
     parser.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT"))
-    parser.add_argument("--location", default=os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
-    parser.add_argument("--engine-id", default=os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine"))
+    parser.add_argument("--location", default=os.getenv("AGENT_SEARCH_LOCATION") or os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
+    parser.add_argument("--engine-id", default=os.getenv("AGENT_SEARCH_ENGINE_ID") or os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine"))
     parser.add_argument("--query", required=True)
     parser.add_argument("--mock", action="store_true", help="run offline with the built-in mock corpus")
     args = parser.parse_args()
@@ -124,4 +128,4 @@ if __name__ == "__main__":
         print("[ERROR] --project or GOOGLE_CLOUD_PROJECT required (or use --mock).")
         sys.exit(1)
     else:
-        query_vertex_search(args.project, args.location, args.engine_id, args.query)
+        query_agent_search(args.project, args.location, args.engine_id, args.query)

@@ -1,7 +1,7 @@
 [project]
 name = "hr-policy-agent-lab"
 version = "0.1.0"
-description = "HR Policy Agent Lab — build one agent two ways: Vertex AI Search RAG vs Google Open Knowledge Format (OKF)."
+description = "HR Policy Agent Lab — build one agent two ways: Agent Search RAG vs Google Open Knowledge Format (OKF)."
 requires-python = ">=3.11, <3.14"
 dependencies = [
     "google-adk",

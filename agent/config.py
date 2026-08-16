@@ -10,7 +10,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
 
 # --- Retrieval brain: "okf" | "rag" | "hybrid" ---------------------------
 # okf   -> traverse the local knowledge/ OKF bundle (no Google Cloud needed)
-# rag   -> query Vertex AI Search (requires Track A setup in rag/)
+# rag   -> query Agent Search on Gemini Enterprise Agent Platform (requires Track A setup in rag/)
 # hybrid-> OKF first, RAG fallback (stretch exercise)
 RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "okf").lower()
 
@@ -19,10 +19,15 @@ RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "okf").lower()
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KNOWLEDGE_DIR = os.path.join(REPO_ROOT, "knowledge")
 
-# --- Vertex AI Search (only used when RETRIEVAL_MODE includes rag) --------
+# --- Agent Search (only used when RETRIEVAL_MODE includes rag) -----------
 GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
-VERTEX_AI_SEARCH_LOCATION = os.getenv("VERTEX_AI_SEARCH_LOCATION", "global")
-VERTEX_AI_DATA_STORE_ID = os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store")
-VERTEX_AI_SEARCH_ENGINE_ID = os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine")
+AGENT_SEARCH_LOCATION = os.getenv("AGENT_SEARCH_LOCATION") or os.getenv("VERTEX_AI_SEARCH_LOCATION", "global")
+AGENT_SEARCH_DATA_STORE_ID = os.getenv("AGENT_SEARCH_DATA_STORE_ID") or os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store")
+AGENT_SEARCH_ENGINE_ID = os.getenv("AGENT_SEARCH_ENGINE_ID") or os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine")
+
+# Backward compatibility aliases
+VERTEX_AI_SEARCH_LOCATION = AGENT_SEARCH_LOCATION
+VERTEX_AI_DATA_STORE_ID = AGENT_SEARCH_DATA_STORE_ID
+VERTEX_AI_SEARCH_ENGINE_ID = AGENT_SEARCH_ENGINE_ID
 
 APP_NAME = "hr_policy_lab"

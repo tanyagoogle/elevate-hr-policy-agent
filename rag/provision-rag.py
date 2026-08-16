@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Provision or destroy Track A (Vertex AI Search / GCS) infrastructure without Terraform.
+"""Provision or destroy Track A (Agent Search / GCS) infrastructure without Terraform.
 
 Usage:
-    # 1. Provision GCS bucket, upload handbook.pdf, and create Vertex AI Search engine:
+    # 1. Provision GCS bucket, upload handbook.pdf, and create Agent Search engine:
     uv run python rag/provision-rag.py --project "$GOOGLE_CLOUD_PROJECT"
 
     # 2. Clean up / delete resources after the lab:
@@ -71,7 +71,7 @@ def provision(project_id: str, region: str, location: str, data_store_id: str, e
         except Exception as e:
             print(f"  (Note: IAM update skipped/tolerated: {e})")
 
-    print(f"[3/4] Creating Vertex AI Search Data Store: {data_store_id} ({location}) ...")
+    print(f"[3/4] Creating Agent Search Data Store: {data_store_id} ({location}) ...")
     ds_client = discoveryengine_v1.DataStoreServiceClient()
     parent = f"projects/{project_id}/locations/{location}/collections/default_collection"
     
@@ -93,7 +93,7 @@ def provision(project_id: str, region: str, location: str, data_store_id: str, e
     except AlreadyExists:
         print(f"  ✓ Data store {data_store_id} already exists.")
 
-    print(f"[4/4] Creating Vertex AI Search Engine: {engine_id} ({location}) ...")
+    print(f"[4/4] Creating Agent Search Engine: {engine_id} ({location}) ...")
     engine_client = discoveryengine_v1.EngineServiceClient()
     engine = discoveryengine_v1.Engine(
         display_name="HR Policy Lab Search",
@@ -143,7 +143,7 @@ def _initiate_delete(label: str, delete_fn, name: str):
 
 
 def destroy(project_id: str, region: str, location: str, data_store_id: str, engine_id: str):
-    print(f"Cleaning up Vertex AI Search & GCS resources for project {project_id} ...")
+    print(f"Cleaning up Agent Search & GCS resources for project {project_id} ...")
     parent = f"projects/{project_id}/locations/{location}/collections/default_collection"
 
     engine_client = discoveryengine_v1.EngineServiceClient()
@@ -178,12 +178,12 @@ def destroy(project_id: str, region: str, location: str, data_store_id: str, eng
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Provision or Destroy Vertex AI Search Track A resources")
+    parser = argparse.ArgumentParser(description="Provision or Destroy Agent Search Track A resources")
     parser.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT"))
     parser.add_argument("--region", default="asia-southeast1")
-    parser.add_argument("--location", default=os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
-    parser.add_argument("--data-store-id", default=os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store"))
-    parser.add_argument("--engine-id", default=os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine"))
+    parser.add_argument("--location", default=os.getenv("AGENT_SEARCH_LOCATION") or os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
+    parser.add_argument("--data-store-id", default=os.getenv("AGENT_SEARCH_DATA_STORE_ID") or os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store"))
+    parser.add_argument("--engine-id", default=os.getenv("AGENT_SEARCH_ENGINE_ID") or os.getenv("VERTEX_AI_SEARCH_ENGINE_ID", "hr-policies-lab-engine"))
     parser.add_argument("--destroy", action="store_true", help="Destroy resources instead of provisioning")
     args = parser.parse_args()
 

@@ -4,7 +4,7 @@ Build **one agent** — an HR Policy Assistant that answers employee questions
 grounded in the *Altostrat Singapore Employee Policy Handbook* — and build its
 "retrieval brain" **two ways** so you feel the trade-off:
 
-- **Track A — RAG:** Google **Vertex AI Search** over the handbook (semantic search).
+- **Track A — RAG:** **Agent Search on Gemini Enterprise Agent Platform** (in short **Agent Search**) over the handbook (semantic search).
 - **Track B — OKF:** Google's **Open Knowledge Format** — a cross-linked markdown
   bundle the agent *navigates deliberately* (no vector database).
 
@@ -45,7 +45,7 @@ it uses **tools** to fetch the relevant policy, then answers from what it fetche
 ### What the policy handbook *does*
 It is the agent's **single source of truth** (its "grounding corpus"). The agent may
 answer *only* from it. In this lab the same handbook is given to the agent **two ways**:
-a **Vertex AI Search** index (Track A / RAG) and an **OKF markdown bundle** in
+an **Agent Search** index (Track A / RAG) and an **OKF markdown bundle** in
 `knowledge/` (Track B).
 
 ### Why this is the RAG-vs-OKF lesson
@@ -63,11 +63,11 @@ agent; the plumbing is given.
 | You write | What it does |
 |---|---|
 | `agent/tools/okf_tool.py` | `list_concepts` / `read_concept` — traverse the OKF bundle |
-| `agent/tools/rag_tool.py` | `search_policy_docs` — query Vertex AI Search |
+| `agent/tools/rag_tool.py` | `search_policy_docs` — query Agent Search |
 | `agent/prompt.py` | grounding + citation instructions |
 | `agent/agent.py` (one block) | construct the `LlmAgent` |
 
-Given for you: the OKF `knowledge/` bundle, the handbook, the Vertex RAG scripts
+Given for you: the OKF `knowledge/` bundle, the handbook, the Agent Search RAG scripts
 (`rag/`), the eval set (`evals/`), config, and the runner/CLI.
 
 ---
@@ -167,7 +167,7 @@ When you've implemented the OKF tools + prompt + agent, test it three ways:
 
 ## RAG vs OKF — the point of the lab
 
-| | RAG (Vertex AI Search) | OKF (Open Knowledge Format) |
+| | RAG (Agent Search) | OKF (Open Knowledge Format) |
 |---|---|---|
 | Retrieval | Semantic search returns top-k chunks | Agent reads `index.md`, navigates to the right concept, reads it |
 | Infra | GCP project, data store, ingest pipeline | None — plain `.md` files ("if you can `cat` a file, you can read it") |

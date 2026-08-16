@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Import documents from GCS into the Vertex AI Search data store (Track A / RAG).
+"""Import documents from GCS into the Agent Search data store (Track A / RAG).
 
 Reads configuration from environment variables (or --flags):
     GOOGLE_CLOUD_PROJECT        GCP project id
-    VERTEX_AI_SEARCH_LOCATION   data store location (default: global)
-    VERTEX_AI_DATA_STORE_ID     data store id (default: hr-policies-lab-store)
+    AGENT_SEARCH_LOCATION       data store location (default: global, fallback: VERTEX_AI_SEARCH_LOCATION)
+    AGENT_SEARCH_DATA_STORE_ID  data store id (default: hr-policies-lab-store, fallback: VERTEX_AI_DATA_STORE_ID)
 
 Usage:
     uv run python rag/ingest-docs.py \
@@ -29,10 +29,10 @@ except ImportError:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest handbook docs into Vertex AI Search")
+    parser = argparse.ArgumentParser(description="Ingest handbook docs into Agent Search")
     parser.add_argument("--project", default=os.getenv("GOOGLE_CLOUD_PROJECT"))
-    parser.add_argument("--location", default=os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
-    parser.add_argument("--data-store-id", default=os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store"))
+    parser.add_argument("--location", default=os.getenv("AGENT_SEARCH_LOCATION") or os.getenv("VERTEX_AI_SEARCH_LOCATION", "global"))
+    parser.add_argument("--data-store-id", default=os.getenv("AGENT_SEARCH_DATA_STORE_ID") or os.getenv("VERTEX_AI_DATA_STORE_ID", "hr-policies-lab-store"))
     parser.add_argument("--gcs-uri", help="e.g. gs://<project>-hr-policies-source/*")
     args = parser.parse_args()
 

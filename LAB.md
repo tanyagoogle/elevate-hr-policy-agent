@@ -24,7 +24,7 @@ guessing).
 **How it works.** The agent uses **tools** to fetch the right policy, then answers
 from what it fetched. You'll give it two interchangeable retrieval "brains":
 - **OKF** (Track B): navigate a curated markdown knowledge bundle — no cloud.
-- **RAG** (Track A): semantic search over the handbook in **Vertex AI Search**.
+- **RAG** (Track A): semantic search over the handbook in **Agent Search** (Gemini Enterprise Agent Platform).
 
 Same agent, same prompt, same eval — swap the brain, compare the results. The
 handbook is the agent's **single source of truth**; everything it says must trace
@@ -90,7 +90,7 @@ Read the comparison table in `README.md`. The one-liner:
 
 > **RAG guesses semantically; OKF navigates deliberately.**
 
-- **RAG**: you ingest the handbook PDF into Vertex AI Search; a tool does a semantic
+- **RAG**: you ingest the handbook PDF into Agent Search; a tool does a semantic
   query and returns chunks.
 - **OKF**: the handbook is already curated into `knowledge/` — cross-linked markdown
   concepts with YAML frontmatter. The agent lists concepts and reads the right one.
@@ -145,12 +145,12 @@ Notice how it performs: the basic question answers well, but with a naive starte
 
 ---
 
-## 04 — Track A: RAG brain (Vertex AI Search)
+## 04 — Track A: RAG brain (Agent Search)
 
 Follow **`rag/README.md`**: `terraform apply`, ingest the PDF, and verify:
 
 ```bash
-# needs a provisioned Vertex data store (see rag/README.md):
+# needs a provisioned Agent Search data store (see rag/README.md):
 uv run python rag/verify-rag-search.py --query "outpatient sick leave and medical certificate"
 # no GCP yet? the offline mock still exercises the parser:
 uv run python rag/verify-rag-search.py --mock --query "sick leave"
@@ -200,7 +200,7 @@ from semantic recall.
 - **Hybrid brain:** set `RETRIEVAL_MODE=hybrid` (OKF + RAG tools both available) and
   update the prompt to prefer OKF, falling back to RAG for long-tail queries.
 - **Add a policy:** add one new concept to `knowledge/` (drop in a markdown file
-  with frontmatter, run `check_okf.py`) *and* re-ingest it into Vertex. Compare the
+  with frontmatter, run `check_okf.py`) *and* re-ingest it into Agent Search. Compare the
   effort — this is OKF's core advantage.
 - **Deploy:** ask your coding agent to use `agents-cli` to deploy the agent to
   Google Cloud.
